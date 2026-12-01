@@ -1,0 +1,22 @@
+# Calculadora de Precificacao & Margem Pro — Reforma Tributaria (IBS / CBS / IS)
+
+## Como gerar o executavel (.exe) no Windows com 1 clique:
+
+1. Extraia o arquivo ZIP para uma pasta no seu computador.
+2. Abra a pasta extraida e de um duplo clique em **`gerar_exe.bat`**.
+3. O script ira:
+   - Verificar o Python instalado;
+   - Rodar automaticamente os 9 testes unitarios de validacao matematica e tributaria;
+   - Instalar o PyInstaller (se necessario);
+   - Gerar o executavel unico em **`dist\Calculadora_Precificacao_RTC_Pro.exe`**.
+
+## Estrutura do Projeto:
+- `main.py`: Ponto de entrada da aplicacao desktop.
+- `core/models.py`: Modelos de dados (Regimes, Creditos, Objetivos, Cenarios).
+- `core/tax_tables.py`: Cronograma oficial de transicao (2026-2033), CSTs, cClassTrib e NCMs.
+- `core/calculator_engine.py`: Motor algebrico de precificacao, credito financeiro e cascata do IS.
+- `integration/rfb_client.py`: Cliente REST para comunicacao com a API oficial Java da Receita Federal (`localhost:8080` e `8082`).
+- `data/database.py`: Persistencia local em SQLite (`rtc_precificador.db`) para historico de simulacoes.
+- `reports/exporter.py`: Gerador de relatorios em PDF e impressao via navegador.
+- `ui/app_gui.py`: Interface grafica em 5 etapas com grafico comparativo e multi-produtos.
+- `tests/test_suite.py`: Suite de testes automatizados.

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+venv/
+.venv/
+
+# PyInstaller (Builds locais)
+build/
+dist/
+*.spec
+
+# Banco de dados e relatórios temporários locais
+*.db
+*.sqlite3
+relatorio_impressao_rtc.html
